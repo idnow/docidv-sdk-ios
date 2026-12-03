@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.20.0] - 2026-12-01
+### Added
+- Improved the Automatic capture step experience.
+- The retry screen can now be configured to be hidden.
+- Identifications started on jailbroken or emulated devices are better detected and blocked.
+- The SDK can now read identity document chips with IDnow's in-house NFC component.
+- Added a new 'Unsupported Document' screen.
+- Update Sunflower to version 2.3.0
+- Update eID Governikus to version 1.6.0
+### Changed
+- Minimum deployment target raised to iOS 15.0 
+
 ## [1.19.0] - 2026-11-05
 ### Added
 - Give the possibility to prefilled token from a web redirection

@@ -2,7 +2,7 @@
 
 [![Platform](https://img.shields.io/badge/Platform-iOS-brightgreen.svg)](https://developer.apple.com/ios/)
 [![Swift](https://img.shields.io/badge/Swift-5.0-blue.svg)](https://developer.apple.com/swift/)
-[![iOS](https://img.shields.io/badge/iOS-14.0-red.svg)](https://developer.apple.com/swift/)
+[![iOS](https://img.shields.io/badge/iOS-15.0-red.svg)](https://developer.apple.com/swift/)
 [![Swift Package Manager](https://img.shields.io/badge/Swift_Package_Manager-compatible-orange)](https://img.shields.io/badge/Swift_Package_Manager-compatible-orange)
 
 ## Table of Contents
@@ -45,7 +45,7 @@ documentation at **[doc.idnow.de/sdk/ios/overview](https://doc.idnow.de/sdk/ios/
 
 ## Requirements
 
-* **Minimum deployment version:** iOS 14.0.
+* **Minimum deployment version:** iOS 15.0.
 * **Swift:** 5.0.
 
 ### Compatibility Matrix
@@ -65,7 +65,7 @@ The DocIDV SDK is available exclusively through Swift Package Manager (SPM).
 2. In Xcode, navigate to `File` > `Add Package Dependencies...` and paste the URL.
 3. Choose the desired package version. We recommend selecting "Up to Next Major Version" to receive compatible updates automatically. Click `Add Package`.
 4. Add to your application's target `DocIDV` Package Product.
-5. Add additional features you need. Example, if you need eID, add `EID-Governikus` to your application's target.
+5. Add additional features you need. Example, if you need eID, add `EID-Governikus` to your application's target. If you need NFC chip scanning, add `NFC`.
 
 Here is how it will look in Xcode:
 
