@@ -65,6 +65,14 @@ let package = Package(
             name: "ReadID_UI",
             path: "Frameworks/ReadID_UI.xcframework"
         ),
+        .binaryTarget(
+            name: "opencv2",
+            path: "Frameworks/opencv2.xcframework"
+        ),
+        .binaryTarget(
+            name: "TensorFlowLiteTaskVisionC",
+            path: "Frameworks/TensorFlowLiteTaskVisionC.xcframework"
+        ),
         .target(
             name: "DocIDV-Target-Wrapper",
             dependencies: [
@@ -76,6 +84,8 @@ let package = Package(
                 // External frameworks saved locally
                 "FaceTecSDK",
                 "ReadID_UI",
+                "opencv2",
+                "TensorFlowLiteTaskVisionC",
                 // External public frameworks
                 .product(name: "UnisseySdk", package: "sdk-ios"),
                 .product(name: "SunflowerUIKit", package: "sunflower-sdk-ios")
@@ -94,6 +104,8 @@ let package = Package(
                 // External frameworks saved locally
                 "FaceTecSDK",
                 "ReadID_UI",
+                "opencv2",
+                "TensorFlowLiteTaskVisionC",
                 // External public frameworks
                 .product(name: "UnisseySdk", package: "sdk-ios"),
                 .product(name: "SunflowerUIKit", package: "sunflower-sdk-ios"),
@@ -113,6 +125,8 @@ let package = Package(
                 // External frameworks saved locally
                 "FaceTecSDK",
                 "ReadID_UI",
+                "opencv2",
+                "TensorFlowLiteTaskVisionC",
                 // External public frameworks
                 .product(name: "UnisseySdk", package: "sdk-ios"),
                 .product(name: "SunflowerUIKit", package: "sunflower-sdk-ios"),
