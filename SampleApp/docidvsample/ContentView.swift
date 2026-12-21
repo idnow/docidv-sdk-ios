@@ -52,35 +52,13 @@ private extension ContentView {
     /// Starts the SDK on a task
     func startSDK() {
         Task { @MainActor in
-            guard let viewController = getTopViewController() else {
-                print("No view controller available")
-                return
-            }
-
-            do {
-                try await IDnowDocIDV.shared.start(token: token,
-                                                   viewController: viewController)
+            do throws(IDnowDocIDVError) {
+                try await IDnowDocIDV.shared.start(token: token)
                 showAlert(title: "🎉 Success", message: "The SDK session finished successfully.")
-            } catch let error as IDnowDocIDVError {
+            } catch {
                 showAlert(title: "❌ Error", message: "\(error)")
             }
         }
-    }
-
-    /// Returns the top view controller of the app
-    func getTopViewController() -> UIViewController? {
-        let keyWindow = UIApplication.shared.connectedScenes
-            .compactMap { $0 as? UIWindowScene }
-            .flatMap { $0.windows }
-            .first { $0.isKeyWindow }
-        guard var topController = keyWindow?.rootViewController else {
-            return nil
-        }
-
-        while let presentedViewController = topController.presentedViewController {
-            topController = presentedViewController
-        }
-        return topController
     }
 
     /// Shows the alert with given title and message

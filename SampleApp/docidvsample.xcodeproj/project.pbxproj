@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		BD0E11742F8D1D9E009890A1 /* DocIDV in Frameworks */ = {isa = PBXBuildFile; productRef = BD0E11732F8D1D9E009890A1 /* DocIDV */; };
 		BD0E11762F8D1D9E009890A1 /* EID-Governikus in Frameworks */ = {isa = PBXBuildFile; productRef = BD0E11752F8D1D9E009890A1 /* EID-Governikus */; };
+		BDD1531230D96FAA00F71A7F /* NFC in Frameworks */ = {isa = PBXBuildFile; productRef = BDD1531130D96FAA00F71A7F /* NFC */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +42,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BDD1531230D96FAA00F71A7F /* NFC in Frameworks */,
 				BD0E11762F8D1D9E009890A1 /* EID-Governikus in Frameworks */,
 				BD0E11742F8D1D9E009890A1 /* DocIDV in Frameworks */,
 			);
@@ -53,6 +55,7 @@
 			isa = PBXGroup;
 			children = (
 				BD0E04B32F8D1ACC009890A1 /* docidvsample */,
+				BDD1531030D96FAA00F71A7F /* Frameworks */,
 				BD0E04B22F8D1ACC009890A1 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -63,6 +66,13 @@
 				BD0E04B12F8D1ACC009890A1 /* docidvsample.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		BDD1531030D96FAA00F71A7F /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -87,6 +97,7 @@
 			packageProductDependencies = (
 				BD0E11732F8D1D9E009890A1 /* DocIDV */,
 				BD0E11752F8D1D9E009890A1 /* EID-Governikus */,
+				BDD1531130D96FAA00F71A7F /* NFC */,
 			);
 			productName = docidvsample;
 			productReference = BD0E04B12F8D1ACC009890A1 /* docidvsample.app */;
@@ -299,7 +310,7 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
@@ -332,7 +343,7 @@
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -366,7 +377,7 @@
 			repositoryURL = "https://github.com/idnow/docidv-sdk-ios";
 			requirement = {
 				kind = exactVersion;
-				version = 1.12.0;
+				version = 1.21.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -381,6 +392,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BD0E11722F8D1D9E009890A1 /* XCRemoteSwiftPackageReference "docidv-sdk-ios" */;
 			productName = "EID-Governikus";
+		};
+		BDD1531130D96FAA00F71A7F /* NFC */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BD0E11722F8D1D9E009890A1 /* XCRemoteSwiftPackageReference "docidv-sdk-ios" */;
+			productName = NFC;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
