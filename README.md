@@ -1,8 +1,8 @@
 # DocIDV - IDnow
 
 [![Platform](https://img.shields.io/badge/Platform-iOS-brightgreen.svg)](https://developer.apple.com/ios/)
-[![Swift](https://img.shields.io/badge/Swift-5.0-blue.svg)](https://developer.apple.com/swift/)
-[![iOS](https://img.shields.io/badge/iOS-15.0-red.svg)](https://developer.apple.com/swift/)
+[![iOS](https://img.shields.io/badge/iOS-15.0-red.svg)](https://developer.apple.com/ios/)
+[![Xcode](https://img.shields.io/badge/Xcode-27.1+-blue.svg)](https://developer.apple.com/xcode/)
 [![Swift Package Manager](https://img.shields.io/badge/Swift_Package_Manager-compatible-orange)](https://img.shields.io/badge/Swift_Package_Manager-compatible-orange)
 
 ## Table of Contents
@@ -10,29 +10,24 @@
 - [About](#about)
 - [Key Features](#key-features)
 - [Requirements](#requirements)
-  - [Compatibility Matrix](#compatibility-matrix)
 - [Installation](#installation)
-  - [Import SDK](#import-sdk)
-  - [Configure Your App](#configure-your-app)
 - [Integration](#integration)
-  - [Initializing and starting the SDK](#initializing-and-starting-the-SDK)
-  - [Handling results and errors](#handling-results-and-errors)
-- [Sample App](#sample-app)
+  - [Starting the SDK](#starting-the-sdk)
+  - [Handling errors](#handling-errors)
 - [Additional Features](#additional-features)
-  - [Dark Mode & Theming](#dark-mode--theming)
-  - [Localization](#localization)
-- [Accessibility](#accessibility)
-- [Support and more information](#support-and-more-information)
-- [License](#license)
 
 ## About
 Welcome to the IDnow DocIDV project. This repository provides the official Swift Package for the DocIDV iOS SDK, which enables you to capture identity documents using the device's camera, performing several security checks and offering various other features.
 
-The DocIDV framework incorporates the IDnow platform into your iOS app.
+The DocIDV framework incorporates the IDnow platform into your iOS app. We offer three SDK variants as Swift Package products:
 
-This guide provides a quick overview of how to install, set up, and integrate the SDK. For
-the complete integration guide, customization options, and API reference, see the official
-documentation at **[doc.idnow.de/sdk/ios/overview](https://doc.idnow.de/sdk/ios/overview)**.
+- **DocIDV**: The main SDK part containing document capture, QES, liveness, etc...
+- **EID-Governikus**: Everything included in `DocIDV`, plus the German eID (Governikus) feature.
+- **NFC**: Everything included in `DocIDV`, plus the IDnow in-house NFC chip reading (the ReadID based NFC reading is already included in `DocIDV`).
+
+`EID-Governikus` and `NFC` can be combined if you need both features.
+
+This guide provides detailed instructions on how to install, set up, and integrate the SDK.
 
 ## Key Features
 
@@ -40,19 +35,13 @@ documentation at **[doc.idnow.de/sdk/ios/overview](https://doc.idnow.de/sdk/ios/
 * **OTP**: Phone number verification.
 * **Liveness**: Liveness check for a secure flow.
 * **NFC**: NFC chip scanning.
-* **eID**: German electronic identity (eID) chip reading via Governikus.
 * And many other features!
 
 ## Requirements
 
+* **Xcode:** 27.1 or newer. The SDK is distributed as binary frameworks built with Xcode 27.1, which older Xcode versions cannot import.
 * **Minimum deployment version:** iOS 15.0.
-* **Swift:** 5.0.
-
-### Compatibility Matrix
-
-Please refer to the following link to find information about current versions, compatibility,
-end-of-support (EOS) and end-of-life (EOL) dates pertaining to our products:
-[IDnow Compatibility Matrix: Browser & OS Compatibility guide](https://www.idnow.io/developers/compatibility-overview/).
+* **NFC:** An NFC-enabled iPhone (iPhone 7 or newer models).
 
 ## Installation
 
@@ -63,15 +52,16 @@ Follow these steps to integrate the DocIDV library into your application.
 The DocIDV SDK is available exclusively through Swift Package Manager (SPM).
 1. Copy the official SPM repository URL: `https://github.com/idnow/docidv-sdk-ios`
 2. In Xcode, navigate to `File` > `Add Package Dependencies...` and paste the URL.
-3. Choose the desired package version. We recommend selecting "Up to Next Major Version" to receive compatible updates automatically. Click `Add Package`.
+3. Choose the desired package version. We recommend selecting "Up to Next Major Version" to receive compatible updates automatically.
 4. Add to your application's target `DocIDV` Package Product.
-5. Add additional features you need. Example, if you need eID, add `EID-Governikus` to your application's target. If you need NFC chip scanning, add `NFC`.
+5. If you need the German eID, add `EID-Governikus` instead (it already includes everything from `DocIDV`).
+6. If you need the IDnow in-house NFC chip reading, add `NFC` instead (it already includes everything from `DocIDV`). If you need both the German eID and the in-house NFC, add `EID-Governikus` and `NFC`.
 
 Here is how it will look in Xcode:
 
 ![package_target_selection](./img/package_target_selection.png)
 
-6. Click `Add Package`.
+7. Click `Add Package`.
 
 📥 DocIDV is now imported into your project.
 Note that Xcode has also imported several other libraries that our SDK depends on. You will find them in the `Package Dependencies` list in the Project Navigator.
@@ -103,16 +93,14 @@ To use our SDK, you need to configure your project to allow the use of the camer
 👏 You are now ready to integrate the DocIDV SDK.
 
 ## Integration
-### Initializing and starting the SDK
+### Starting the SDK
 Here is an example of how to launch the SDK from your host app:
 
 ```swift
 func startDocIDV() async {
   do {
     try await IDnowDocIDV.shared.start(token: token,
-                                       isRoutedSession: isRoutedSession,
                                        preferredLanguage: preferredLanguage,
-                                       viewController: viewController,
                                        bindingKey: bindingKey)
     // Handle success
   } catch let error {
@@ -120,25 +108,16 @@ func startDocIDV() async {
   }
 }
 ```
-This code calls the main `start` method to launch the DocIDV library. It takes several parameters:
+This code calls the main `start` method to launch the DocIDV library. The SDK presents itself full-screen on top of your app's top-most view controller, and the method returns once the session is over. It takes several parameters:
 
 | Parameter | Type | Description |
 |---|---|---|
 | `token` | `String` | The identification token provided for the session. |
-| `isRoutedSession` | `Bool` | Boolean which can be set by customers to allow resuming an ident that was started from another side. |
-| `preferredLanguage` | `String` | The preferred language code for the SDK, e.g., `"fr"`. Defaults to English (`"en"`) if not specified. |
-| `viewController` | `UIViewController` | The view controller that will present the SDK. It is also used to determine the appearance mode (light/dark) from your app. |
-| `bindingKey` | `String` | Used for device binding use cases. It helps establish a correlation between a user's verified identity and their mobile device. This is particularly useful for device authentication and re-authentication scenarios. The `bindingKey` for a completed identification can be fetched via an API endpoint and compared with the one used during SDK initialization. |
+| `preferredLanguage` | `String` | Optional. The preferred language code for the SDK (ISO 639-1), e.g., `"fr"`. If not specified, the device language is used. |
+| `bindingKey` | `String?` | Optional. Used for device binding use cases. It helps establish a correlation between a user's verified identity and their mobile device. This is particularly useful for device authentication and re-authentication scenarios. The `bindingKey` for a completed identification can be fetched via an API endpoint and compared with the one used during SDK initialization. |
 
-Most parameters are optional. In its simplest form, the SDK only needs a `token` and a
-`viewController`:
 
-```swift
-try await IDnowDocIDV.shared.start(token: token,
-                                   viewController: viewController)
-```
-
-### Handling results and errors
+### Handling errors
 
 In case of an error, the `start` method will throw the error. The error is an `IDnowDocIDVError`. Here is an enum describing each case:
 ```swift
@@ -161,71 +140,86 @@ public enum TokenError {
     case viToken
 }
 ```
-#### How to deal with errors
+*   For `expiredOrDeleted`, it is recommended to request a new identification token and restart the process.
+*   For `alreadyCompleted`, it is recommended to inform the user that they have already submitted all required information and should wait for the final result.
 
-* **TokenError.expiredOrDeleted** — Create another ident and restart the process with the new ident code.
-* **TokenError.alreadyCompleted** — Show a screen informing the user that they have submitted all required information and should wait for the final result.
+##### Network errors
+```swift
+public enum NetworkError {
+    case noInternetConnection
+    case tlsPinFailed
+    case serverNotReachable
+}
+```
+*   For `noInternetConnection`, it is recommended to ask the user to check their internet connection and try again.
+*   For `tlsPinFailed`, the secure connection to the IDnow servers could not be verified (e.g. the network is intercepted by a proxy). It is recommended to ask the user to try again on another network.
+*   For `serverNotReachable`, it is recommended to ask the user to try again later.
+
+##### Cancellation
+When the user leaves the flow, the error is `cancelled`. Its `reason` tells why the flow was left (`other` when no specific reason applies):
+```swift
+public enum AbortReason {
+    // Common
+    case appNotResponding
+    case documentNotAvailable
+    case notInterested
+    case other
+    case privacyConcerns
+
+    // Document capture
+    case appNotScanning
+    case cameraAccessDenied
+    case documentExpired
+    case documentNotAccepted
+    case identifyLater
+    case selfieNotReady
+
+    // German eID
+    case noPin
+}
+```
+*   It is recommended to let the user restart the process when they are ready. For `cameraAccessDenied`, invite the user to allow camera access in the device Settings first.
+
+##### Timeout
 *   For the internal error with a `170` code (Timeout), it is recommended to notify the user that the session timed out or was started on a different device and ask them to try again.
+
+##### Other errors
 *   For all other error codes, it is recommended to show a generic error message and ask the user to try restarting the process.
+
+> The former `start(token:isRoutedSession:preferredLanguage:viewController:bindingKey:)` and callback-based
+> `start(…fromViewController:listener:)` methods are deprecated and will be removed in a future release.
+> `isRoutedSession` and the view controller are ignored: the routed state is resolved by the SDK.
 
 🎉 That's it! DocIDV can now be launched from your host app.
 
-## Sample App
-
-A minimal SwiftUI sample app is included in this repository under [`SampleApp/`](./SampleApp).
-It shows the smallest possible integration: enter an identification token, tap **Start the
-SDK**, and handle the success/error result.
-
-To run it:
-
-1. Open `SampleApp/docidvsample.xcodeproj` in Xcode.
-2. Select the `docidvsample` scheme and a **real device** as the run destination (NFC and
-   the camera are not available in the Simulator).
-3. Set your own signing team in *Signing & Capabilities*.
-4. Build and run, paste a valid identification token, and tap **Start the SDK**.
-
-The relevant integration code lives in
-[`SampleApp/docidvsample/ContentView.swift`](./SampleApp/docidvsample/ContentView.swift),
-and the required camera/NFC/microphone permissions are already declared in the sample's
-`info.plist` and `docidvsample.entitlements` — a handy reference when configuring your own app.
-
 ## Additional Features
-
-### Dark Mode & Theming
-
-Each screen of the SDK natively supports dark mode and automatically adopts your app's
-appearance settings (light, dark, or system default). Configurable design themes and custom Lottie animations are also supported to tailor the experience to your brand.
+### Dark Mode
+Each screen of the SDK natively supports dark mode. It automatically adopts your app's appearance settings (light, dark, or system default).
 
 ### Localization
-
-You can configure the SDK to use a specific language. The following ISO 639-1 language codes are currently supported:
-
-bg (Bulgarian), cs (Czech), da (Danish), de (German), el (Greek), en (English), es (Spanish), et (Estonian), fi (Finnish), fr (French), hr (Croatian), hu (Hungarian), it (Italian), ja (Japanese), ka (Georgian), ko (Korean), lt (Lithuanian), lv (Latvian), nb (Norwegian), nl (Dutch), pl (Polish), pt (Portuguese), ro (Romanian), ru (Russian), sk (Slovak), sl (Slovenian), sr (Serbian), sv (Swedish), tr (Turkish), zh (Chinese).
-
-> **Best Practice:** For an optimal user experience, allow the SDK to use the device language instead of setting a specific `lang_code`.
-
-> **Language Limitations:** Some components that rely on 3rd party technologies, such as Biometric Liveness or NFC scanning, do not support dynamic localization and use the device language.
-
-## Accessibility
-
-DocIDV is built with accessibility in mind, following iOS accessibility guidelines and
-working toward WCAG 2.1 compliance. It supports the standard iOS assistive technologies:
-
-* **VoiceOver:** meaningful labels, logical focus order, custom actions, and clear
-  announcements for component states (error, selected, disabled, progress).
-* **Dynamic Type:** adjustable text size and spacing that honor the user's system
-  preferences.
-* **Content descriptions:** proper descriptions for images and icons.
-
-## Support and more information
-
-* 📚 **Full documentation:** [doc.idnow.de/sdk/ios/overview](https://doc.idnow.de/sdk/ios/overview)
-* 🛟 **Support portal:** [support.idnow.io](https://support.idnow.io/s/) — for technical
-  questions or to raise an issue. You can also reach out to your account manager.
-* See the [CHANGELOG](./CHANGELOG.md) for release notes.
-
-## License
-
-Use of the DocIDV SDK is governed by the IDnow SDK License Agreement. See [LICENSE.txt](./LICENSE.txt) for the full terms.
-
-Copyright © 2026 IDnow GmbH. All rights reserved.
+The SDK supports multiple languages (ISO 639-1). It uses the `preferredLanguage` passed to `start` or the device language if none is given. The list of supported languages is provided below:
+* Arabic
+* Bulgarian
+* Croatian
+* Czech
+* Danish
+* Dutch
+* English
+* Estonian
+* Finnish
+* French
+* German
+* Gujarati
+* Hungarian
+* Italian
+* Polish
+* Portuguese
+* Punjabi
+* Romanian
+* Russian
+* Serbian
+* Slovak
+* Spanish
+* Swedish
+* Turkish
+* Ukrainian
